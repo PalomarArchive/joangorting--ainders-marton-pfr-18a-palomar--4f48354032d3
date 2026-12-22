@@ -1,0 +1,28 @@
+name = "marton_pfr_18a_palomar"
+version = "0.1.0"
+description = "Machine-checked Lean 4.36.0 upper bound C_18 <= 19915751/4000000 < 4.979 for Marton's conjecture (Polynomial Freiman-Ruzsa) over F_2^n"
+license = "MIT"
+keywords = ["math", "additive-combinatorics", "marton-conjecture", "pfr", "shannon-entropy"]
+defaultTargets = ["MartonPFR", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "MartonPFR"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

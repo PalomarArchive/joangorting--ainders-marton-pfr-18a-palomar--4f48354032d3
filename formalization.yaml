@@ -1,0 +1,216 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "MartonPFR18a: Sub-4.979 Upper Bound on Marton's Conjecture (PFR) Constant 18a"
+  description: >-
+    Machine-checked Lean 4.36.0 upper bound C_18 <= 19915751/4000000 = 4.97893775 < 4.979
+    for Marton's conjecture (Polynomial Freiman-Ruzsa over F_2^n), constant 18a in
+    Terence Tao's optimizationproblems database. Combines a newly synthesized 57-step
+    outer KL descent (16,547 positive multipliers, obtained by transplanting ordinary
+    Shannon-entropy configurations into the KL descent menu and eliminating the
+    common-family bootstrap from the final proof closure) with 159 inner cyclic rational
+    identities (86,936 positive multipliers) pruned and reindexed from Abdul Rahim Iqbal
+    ([Iqb2026w], MIT), verified on top of Ali Uyar's Lean 4 core entropy/PFR/witness
+    library ([U2026], MIT) ported to Lean 4.36.0 module mode with a pure-Nat kernel
+    verification layer (zero sorry in Solution, zero native_decide/ofReduceBool, standard
+    axioms [propext, Classical.choice, Quot.sound] only).
+  authors:
+    - "Anders Houlberg"
+  responsible_maintainers:
+    - "Anders Houlberg"
+  license: "MIT"
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.NT"
+  msc2020:
+    - "11B30"
+
+sources:
+  - title: "Optimization problems: constant 18a (Marton's conjecture / PFR over F_2^n)"
+    authors:
+      - "Terence Tao"
+    id: "https://github.com/teorth/optimizationproblems/blob/main/constants/18a.md"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/18a.md"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Problem statement and asymptotic definition of constant 18a (prior unstarred bound 8.873; prior starred bounds 4.998086352* and 4.982289831*)."
+  - title: "On a conjecture of Marton"
+    authors:
+      - "W. T. Gowers"
+      - "Ben Green"
+      - "Freddie Manners"
+      - "Terence Tao"
+    id: "https://arxiv.org/abs/2311.05762"
+    type: "paper"
+    location: "https://arxiv.org/abs/2311.05762"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Foundational entropic proof of Marton's conjecture (Polynomial Freiman-Ruzsa over F_2^n)."
+  - title: "verified-math-bounds [U2026]: Lean 4 formalization of MartonPFR (C_18 <= 312380397/62500000 = 4.998086352)"
+    authors:
+      - "Ali Uyar"
+    id: "https://github.com/aliuyar1234/verified-math-bounds/tree/8dd05667fb41961e08e6562cc48aeb86dd6550fd/131-marton-pfr-exponent"
+    type: "other"
+    location: "https://github.com/aliuyar1234/verified-math-bounds/tree/8dd05667fb41961e08e6562cc48aeb86dd6550fd/131-marton-pfr-exponent"
+    relationship: "adapts"
+    license: "MIT"
+    author_endorsement: "not-contacted"
+    note: "Core Lean 4 Shannon-entropy, Marton/PFR, witness, and covering library adapted and ported to Lean 4.36.0 module mode."
+  - title: "verified-world-records [Iqb2026w]: pfr_18a_ub_498229 (C_18 <= 4.982289831)"
+    authors:
+      - "Abdul Rahim Iqbal"
+    id: "https://github.com/abdulrahimiqbal/verified-world-records/tree/fb71e95b47a51594e62729e0c6c56f0f63973913/examples/pfr_18a_ub_498229"
+    type: "other"
+    location: "https://github.com/abdulrahimiqbal/verified-world-records/tree/fb71e95b47a51594e62729e0c6c56f0f63973913/examples/pfr_18a_ub_498229"
+    relationship: "adapts"
+    license: "MIT"
+    author_endorsement: "not-contacted"
+    note: >-
+      Provides the exact-Q diagram verification conventions and 172 upstream kl_curve
+      cyclic inner identities, from which 159 inner rational identities (including their
+      exact bounds, denominators, rows, and 86,936 positive weights) are retained, pruned
+      by transitive closure, and reindexed to support our newly synthesized 57-step outer
+      KL descent (16,547 positive weights; 0 KL result bounds identical to upstream).
+
+related_formalizations:
+  - id: "https://github.com/aliuyar1234/verified-math-bounds/tree/8dd05667fb41961e08e6562cc48aeb86dd6550fd/131-marton-pfr-exponent"
+    relationship: "adapts"
+    note: >-
+      Adapts the MIT-licensed Lean 4 core entropy/PFR/witness library (which proved
+      C_18 <= 312380397/62500000 = 4.998086352), porting it to Lean 4.36.0 module mode
+      and adding a pure-Nat kernel verification layer (AccTree, LookupTree, FastStage,
+      FastCodeCheck, PureKLBootstrap, OrdinaryEntropy.singletons) to certify
+      C_18 <= 19915751/4000000.
+  - id: "https://github.com/abdulrahimiqbal/verified-world-records/tree/fb71e95b47a51594e62729e0c6c56f0f63973913/examples/pfr_18a_ub_498229"
+    relationship: "adapts"
+    note: >-
+      Retains, prunes, and reindexes 159 of the 172 MIT-licensed inner cyclic rational
+      identities (with their exact bounds, denominators, rows, and 86,936 positive
+      weights) and exact-Q diagram verification conventions (which gave an external
+      rational certificate for C_18 <= 4.982289831), pairing them with a newly
+      synthesized 57-step outer KL descent obtained by transplanting ordinary
+      configurations into the KL descent menu to achieve a complete Lean 4.36.0
+      machine-checked proof of C_18 <= 19915751/4000000.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Antigravity / Neon"
+        - "gpt-6.3-astra (xhigh)"
+      framework: "Antigravity CLI + Codex CLI"
+      tool_setup: >-
+        Human-supervised mathematical optimization (transplanting ordinary configurations into
+        the KL descent menu to synthesize 57 new outer KL descent steps paired with 159 inner
+        cyclic rational identities pruned and reindexed from [Iqb2026w], yielding
+        C_18 <= 19915751/4000000 < 4.979 without a common-family bootstrap in the final
+        proof dependency chain), Lean 4.36.0 module port, pure-Nat AccTree/LookupTree and
+        contiguous bit-run FastCodeCheck verification layer, and zero-prior-context blind
+        hostile audits.
+  notes: >-
+    Directed, supervised, and maintained by Anders Houlberg (ORCID 0009-0001-5943-3957,
+    anders@ainders.dk, Ainders Math Lab, Copenhagen), who oversaw problem selection,
+    workflow supervision, theorem statements, provenance documentation, and publication
+    approval (this author oversight is not an independent mathematical peer review).
+    Built on MIT-licensed Lean 4 core theory adapted from Ali Uyar ([U2026], commit
+    8dd05667fb41961e08e6562cc48aeb86dd6550fd) and 159 retained, pruned, and reindexed
+    inner cyclic rational identities plus exact-Q diagram conventions from Abdul Rahim
+    Iqbal / Rahim Iqbal ([Iqb2026w], commit fb71e95b47a51594e62729e0c6c56f0f63973913),
+    paired with 57 newly synthesized outer KL descent steps. All proof terms are
+    machine-checked by Lean 4.36.0 with zero sorry in Solution, zero
+    native_decide/ofReduceBool/unsafe/extern/partial, and strictly the three standard
+    axioms [propext, Classical.choice, Quot.sound].
+
+status:
+  scope: >-
+    Proves MartonPFR18a.marton_covering_18a (uniform covering bound |T| <= 2 * K^(19915751/4000000))
+    and MartonPFR18a.marton_covering_lt_4979 (rounded corollary |T| <= 2 * K^(4979/1000)) in
+    Lean 4.36.0 with Mathlib v4.36.0 for every n, every nonempty finite A subseteq (Fin n -> ZMod 2),
+    and every real K with |A + A| <= K * |A|. The only sorry stubs are the two challenge
+    declarations in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "MartonPFR18a.marton_covering_18a"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+    - declaration: "MartonPFR18a.marton_covering_lt_4979"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "OpenAI Codex (gpt-6.3-astra, xhigh; zero-prior-context blind hostile pre-submission audit)"
+  notes: >-
+    No independent external human peer review of the mathematics was completed prior to
+    submission. Anders Houlberg directed and supervised the project as author/maintainer
+    (not counted as an independent peer reviewer). Pre-submission verification consisted of:
+    (1) clean-build local multi-kernel verification on Lean 4.36.0 (lake --wfail build,
+    strict axiom check, leanchecker --fresh, leanexport, nanoda_bin, con-ron --verified
+    --jobs=2, local unsandboxed macOS lake comparator diagnostic, an external pre-submission
+    fidelity check script Fidelity.lean, and 5 adversarial negative controls); and (2) five
+    rounds of zero-prior-context blind hostile pre-submission audits by gpt-6.3-astra
+    (xhigh) covering mathematical fidelity, MIT license/attribution compliance, Palomar
+    submission contract metadata, soundness of the AccTree/FastStage/FastCodeCheck/
+    PureKLBootstrap verification layer, and clean-build receipts (Round 5 verdict: PASS,
+    0 blockers, 0 majors, 5 minors; documentation/metadata attribution precision from MINOR-01
+    was applied in v1.0.0 while keeping all 315/315 Lean source files byte-identical to
+    audited RC1). Palomar's own Linux x86_64 bwrap mechanical verification and automated
+    editorial review take place before the registration decision and are separate from
+    pre-submission review.
+
+fidelity:
+  divergences: >-
+    Terence Tao's optimizationproblems constant 18a (constants/18a.md) is defined
+    asymptotically (covering by <= K^{C + o(1)} translates of a subspace H with |H| <= |A|).
+    Challenge.lean states a stronger uniform finite-set covering sufficient condition (under
+    the standard nonempty-set convention): for every n, nonempty A : Finset (Fin n -> ZMod 2),
+    and K : R with |A + A| <= K * |A|, there exist H : Submodule (ZMod 2) (Fin n -> ZMod 2)
+    with Nat.card H <= |A| and T : Finset (Fin n -> ZMod 2) with A subseteq T + H and
+    |T| <= 2 * K^C (C = 19915751/4000000 and rounded corollary 4979/1000). No custom
+    definitions appear in Challenge.lean; only Mathlib definitions are used. Pointwise
+    Finset addition A subseteq T + H.toFinset is equivalent to explicit coset membership
+    (forall a in A, exists t in T, exists h in H, t + h = a), and for every eps > 0 the
+    uniform bound |T| <= 2 * K^C implies |T| <= K^(C + eps) for all K >= 2^(1/eps), hence
+    implies the asymptotic constant 18a bound C_18 <= 19915751/4000000 = 4.97893775 < 4.979.
+
+alignment:
+  namespace: "MartonPFR18a"
+  statements:
+    - source: "Tao optimizationproblems constant 18a, uniform sufficient condition for C_18 <= 19915751/4000000"
+      lean: "MartonPFR18a.marton_covering_18a"
+      module: "Solution"
+      status: "proved"
+    - source: "Tao optimizationproblems constant 18a, rounded corollary C_18 <= 4979/1000"
+      lean: "MartonPFR18a.marton_covering_lt_4979"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: >-
+  Human author and responsible submitter: Anders Houlberg (ORCID 0009-0001-5943-3957,
+  anders@ainders.dk, Ainders Math Lab, Copenhagen). Gratefully acknowledges Ali Uyar
+  ([U2026], MIT-licensed verified-math-bounds Lean 4 core entropy/PFR library, commit
+  8dd05667fb41961e08e6562cc48aeb86dd6550fd) and Abdul Rahim Iqbal / Rahim Iqbal ([Iqb2026w],
+  MIT-licensed verified-world-records exact-Q diagram conventions and 159 retained, pruned,
+  and reindexed inner cyclic rational identities including their weights, commit
+  fb71e95b47a51594e62729e0c6c56f0f63973913), as well as the GGMT PFR authors and the
+  Lean 4 / Mathlib4 community.
